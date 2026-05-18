@@ -1,0 +1,1180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mensah Boys Planner</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,600;0,700;1,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream:#FAF8F3;--cream2:#F0EBE0;--ink:#1A1612;--ink2:#3D3730;--ink3:#7A7168;
+  --gold:#C8922A;--gold-l:#F5E6C8;--gold-p:#FBF4E4;
+  --teal:#1B7A5E;--teal-l:#D4EDE6;--teal-p:#EDF7F4;
+  --coral:#C4461E;--coral-l:#F5D5CA;--coral-p:#FDF0EC;
+  --blue:#1B5C9A;--blue-l:#D0E4F5;--blue-p:#EDF4FB;
+  --bdr:#E8E2D8;--r:12px;--sh:0 2px 14px rgba(26,22,18,.08);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;}
+
+/* HEADER */
+.hdr{background:var(--ink);color:var(--cream);padding:0;border-bottom:3px solid var(--gold);}
+.hdr-inner{max-width:860px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:14px;}
+.hdr h1{font-size:20px;color:var(--gold);}
+.hdr .sub{font-size:12px;color:#9A9188;font-style:italic;}
+
+/* VERSE */
+.verse{background:linear-gradient(135deg,#2A1F0A 0%,#3D2E10 60%,#1A160A 100%);border-bottom:3px solid var(--gold);padding:28px 0;}
+.verse-inner{max-width:860px;margin:0 auto;padding:0 24px;display:flex;align-items:flex-start;gap:16px;}
+.verse-icon{font-size:28px;flex-shrink:0;margin-top:4px;}
+.verse-body{}
+.verse-ref{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--gold);margin-bottom:8px;}
+.verse-text{font-family:'Fraunces',serif;font-size:22px;color:#FBF0D8;line-height:1.5;font-style:italic;font-weight:400;}
+.verse-nlt{font-size:11px;color:#9A8A6A;margin-top:6px;font-style:normal;}
+
+/* CHILD TABS */
+.child-nav{display:flex;gap:0;border-bottom:2px solid var(--bdr);background:white;padding:0;}
+.child-nav-inner{max-width:860px;margin:0 auto;padding:0 24px;display:flex;}
+.child-btn{padding:12px 24px;font-family:'DM Sans',sans-serif;font-size:15px;font-weight:600;border:none;background:transparent;color:var(--ink3);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px;transition:all .15s;}
+.child-btn:hover{color:var(--ink);}
+.child-btn.active{color:var(--ink);border-bottom-color:var(--gold);}
+
+/* DAY TABS */
+.day-nav{display:flex;gap:6px;padding:16px 0 0;flex-wrap:wrap;max-width:860px;margin:0 auto;padding-left:24px;padding-right:24px;}
+.day-btn{padding:7px 16px;border-radius:20px;border:1.5px solid var(--bdr);background:white;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;color:var(--ink3);transition:all .15s;}
+.day-btn:hover{background:var(--cream2);border-color:#ccc;}
+.day-btn.active{background:var(--ink);color:white;border-color:var(--ink);}
+
+/* MAIN */
+.page-wrap{max-width:860px;margin:0 auto;padding:16px 24px 40px;display:grid;grid-template-columns:1fr 200px;gap:20px;align-items:start;}
+.main-col{}
+.sidebar{position:sticky;top:16px;}
+.sidebar-card{background:white;border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;box-shadow:var(--sh);}
+.sidebar-caption{padding:10px 12px;font-size:11px;font-weight:600;text-align:center;color:var(--ink3);border-top:1px solid var(--bdr);}
+.sidebar-quote{padding:10px 12px 12px;font-family:'Fraunces',serif;font-size:13px;color:var(--ink2);font-style:italic;text-align:center;line-height:1.4;border-top:1px solid var(--bdr);}
+.child-view{display:none;}.child-view.on{display:block;}
+.day-view{display:none;}.day-view.on{display:block;}
+@media(max-width:700px){
+  .page-wrap{grid-template-columns:1fr;gap:0;}
+  .sidebar{display:none;}
+}
+
+/* SECTION */
+.sec{background:white;border:1px solid var(--bdr);border-radius:var(--r);box-shadow:var(--sh);margin-bottom:16px;overflow:hidden;}
+.sec-head{padding:11px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--bdr);}
+.sec-head h3{font-size:14px;font-weight:600;flex:1;}
+.prog{font-size:11px;font-weight:700;padding:3px 10px;border-radius:20px;background:var(--cream2);color:var(--ink3);transition:all .2s;}
+.prog.done{background:var(--teal-p);color:var(--teal);}
+.prog.part{background:var(--gold-p);color:var(--gold);}
+
+/* TASK ROW */
+.tr{display:flex;align-items:center;gap:12px;padding:11px 16px;border-bottom:1px solid var(--bdr);transition:background .1s;}
+.tr:last-child{border-bottom:none;}
+.tr:hover{background:#FAFAF7;}
+.tr.done{opacity:.5;}
+.tr.done .tl{text-decoration:line-through;color:var(--ink3);}
+.tr.col{flex-direction:column;align-items:flex-start;gap:8px;}
+.tr-top{display:flex;align-items:center;gap:12px;width:100%;}
+.cb{width:20px;height:20px;cursor:pointer;accent-color:var(--teal);flex-shrink:0;}
+.tl{font-size:14px;line-height:1.4;}
+.note{font-size:12px;color:var(--ink3);}
+
+/* LINKS */
+.links{display:flex;gap:7px;flex-wrap:wrap;padding-left:32px;}
+.lb{display:inline-flex;align-items:center;gap:5px;padding:5px 12px;border-radius:7px;font-size:12px;font-weight:600;text-decoration:none;border:1px solid;transition:all .15s;}
+.lb:hover{transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.1);}
+.lb-blue{background:var(--blue-p);color:var(--blue);border-color:var(--blue-l);}
+.lb-teal{background:var(--teal-p);color:var(--teal);border-color:var(--teal-l);}
+.lb-gold{background:var(--gold-p);color:var(--gold);border-color:var(--gold-l);}
+.lb-coral{background:var(--coral-p);color:var(--coral);border-color:var(--coral-l);}
+
+/* SCORING NOTE */
+.score-note{padding:9px 16px;background:var(--gold-p);border-bottom:1px solid var(--gold-l);font-size:12px;color:var(--ink2);display:flex;align-items:center;gap:8px;}
+.badge{display:inline-flex;align-items:center;gap:3px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:12px;}
+.badge-gold{background:var(--gold-l);color:var(--gold);}
+.badge-gray{background:var(--cream2);color:var(--ink3);}
+.badge-red{background:var(--coral-l);color:var(--coral);}
+.sub-lbl{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);padding:10px 16px 4px;}
+
+/* GOAL NET — SVG + click zones */
+.goal-wrap{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap;}
+.goal-area{}
+.goal-svg-wrap{position:relative;display:inline-block;}
+.goal-svg{display:block;}
+.gz{cursor:pointer;transition:all .2s;}
+.gz:hover .gz-fill{opacity:.25;}
+.gz-fill{opacity:0;transition:opacity .2s;}
+.gz.state-corner .gz-fill{opacity:1;fill:#F5C542;}
+.gz.state-mid .gz-fill{opacity:1;fill:#5BC4A0;}
+.gz.state-miss .gz-fill{opacity:1;fill:#E07060;}
+.gz-label{pointer-events:none;font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:central;}
+.goal-score{font-size:13px;font-weight:600;color:var(--teal);margin-top:6px;text-align:center;}
+.goal-info{font-size:12px;color:var(--ink3);line-height:1.8;padding-top:4px;}
+
+/* KICKUP */
+.ku-big{font-family:'Fraunces',serif;font-size:52px;font-weight:700;color:var(--ink);text-align:center;line-height:1;}
+.ku-best{font-size:12px;color:var(--gold);font-weight:600;text-align:center;margin-top:3px;}
+.ku-area{display:flex;gap:28px;align-items:center;flex-wrap:wrap;}
+
+/* COUNTER */
+.ctr-item{display:flex;flex-direction:column;align-items:center;gap:4px;}
+.ctr{display:flex;align-items:center;border:1.5px solid var(--bdr);border-radius:9px;overflow:hidden;}
+.ctr-btn{width:32px;height:32px;border:none;background:var(--cream2);font-size:18px;cursor:pointer;color:var(--ink2);display:flex;align-items:center;justify-content:center;transition:background .1s;}
+.ctr-btn:hover{background:var(--bdr);}
+.ctr-val{min-width:40px;text-align:center;font-size:15px;font-weight:700;color:var(--ink);background:white;padding:4px;}
+.ctr-lbl{font-size:11px;color:var(--ink3);}
+.save-btn{padding:6px 14px;border-radius:7px;border:1.5px solid var(--teal-l);background:var(--teal-p);color:var(--teal);font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .15s;}
+.save-btn:hover{background:var(--teal-l);}
+
+/* MONTHLY BANNER */
+.month-banner{background:var(--blue-p);border:1px solid var(--blue-l);border-radius:var(--r);padding:12px 16px;margin-bottom:16px;display:flex;align-items:center;gap:12px;font-size:13px;color:var(--blue);}
+.month-banner strong{font-weight:600;}
+
+/* RESET */
+.reset-bar{display:flex;justify-content:flex-end;padding:0 0 12px;}
+.rst-btn{font-size:12px;padding:6px 14px;border-radius:7px;border:1.5px solid var(--coral-l);background:var(--coral-p);color:var(--coral);cursor:pointer;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s;}
+.rst-btn:hover{background:var(--coral-l);}
+
+@media(max-width:700px){
+  .page-wrap{padding:12px 14px 32px;}
+  .hdr-inner,.day-nav,.child-nav-inner{padding-left:14px;padding-right:14px;}
+  .verse-inner{padding:0 14px;}
+  .ku-big{font-size:40px;}
+}
+@media(max-width:600px){
+  .verse-text{font-size:18px;}
+}
+</style>
+</head>
+<body>
+
+<header class="hdr">
+  <div class="hdr-inner">
+    <h1>Mensah Boys Planner</h1>
+    <span class="sub">Pierre &amp; Thiago</span>
+  </div>
+</header>
+
+<div class="verse">
+  <div class="verse-inner">
+    <div class="verse-icon">📖</div>
+    <div class="verse-body">
+      <div class="verse-ref" id="vref">Today's Proverb</div>
+      <div class="verse-text" id="vtext">Loading…</div>
+      <div class="verse-nlt">New Living Translation (NLT)</div>
+    </div>
+  </div>
+</div>
+
+<div class="child-nav">
+  <div class="child-nav-inner">
+    <button class="child-btn active" onclick="switchChild('pierre',this)">⚽ Pierre</button>
+    <button class="child-btn" onclick="switchChild('thiago',this)">📚 Thiago</button>
+  </div>
+</div>
+
+<div class="page-wrap">
+  <div class="main-col">
+
+<!-- ══════════ PIERRE ══════════ -->
+<div class="child-view on" id="cv-pierre">
+  <div class="day-nav" id="dn-pierre">
+    <button class="day-btn active" onclick="switchDay('pierre','mon',this)">Monday</button>
+    <button class="day-btn" onclick="switchDay('pierre','tue',this)">Tuesday</button>
+    <button class="day-btn" onclick="switchDay('pierre','wed',this)">Wednesday</button>
+    <button class="day-btn" onclick="switchDay('pierre','thu',this)">Thursday</button>
+    <button class="day-btn" onclick="switchDay('pierre','fri',this)">Friday</button>
+  </div>
+  <div style="padding-top:16px">
+    <div id="pierre-days"></div>
+  </div>
+</div>
+
+<!-- ══════════ THIAGO ══════════ -->
+<div class="child-view" id="cv-thiago">
+  <div class="day-nav" id="dn-thiago">
+    <button class="day-btn active" onclick="switchDay('thiago','mon',this)">Monday</button>
+    <button class="day-btn" onclick="switchDay('thiago','tue',this)">Tuesday</button>
+    <button class="day-btn" onclick="switchDay('thiago','wed',this)">Wednesday</button>
+    <button class="day-btn" onclick="switchDay('thiago','thu',this)">Thursday</button>
+    <button class="day-btn" onclick="switchDay('thiago','fri',this)">Friday</button>
+  </div>
+  <div style="padding-top:16px">
+    <div id="thiago-days"></div>
+  </div>
+</div>
+
+  </div><!-- /main-col -->
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-card" id="sidebar-pierre-card">
+      <div style="background:linear-gradient(160deg,#1A1612 0%,#3D2E10 100%);padding:32px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div style="font-family:'Fraunces',serif;font-size:120px;font-weight:700;color:var(--gold);line-height:1;letter-spacing:-4px;text-shadow:0 4px 24px rgba(200,146,42,.4);">P</div>
+        <div style="font-size:15px;font-weight:600;color:#FBF0D8;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;">Pierre</div>
+        <div style="font-size:11px;color:#9A8A6A;margin-top:2px;">Age 8</div>
+      </div>
+      <div class="sidebar-quote">"Hard work beats talent when talent doesn't work hard."</div>
+    </div>
+    <div class="sidebar-card" id="sidebar-thiago-card" style="display:none;margin-top:0;">
+      <div style="background:linear-gradient(160deg,#0A1A12 0%,#103D2E 100%);padding:32px 16px 20px;display:flex;flex-direction:column;align-items:center;gap:0;">
+        <div style="font-family:'Fraunces',serif;font-size:120px;font-weight:700;color:var(--teal);line-height:1;letter-spacing:-4px;text-shadow:0 4px 24px rgba(27,122,94,.4);">T</div>
+        <div style="font-size:15px;font-weight:600;color:#E0F5EE;letter-spacing:.12em;text-transform:uppercase;margin-top:4px;">Thiago</div>
+        <div style="font-size:11px;color:#6A9A8A;margin-top:2px;">Age 5</div>
+      </div>
+      <div class="sidebar-quote">"Every expert was once a beginner."</div>
+    </div>
+  </aside>
+
+</div><!-- /page-wrap -->
+
+<script>
+// ═══════════════════════════════════════
+// PROVERBS — 50 verses, no server needed
+// ═══════════════════════════════════════
+const PROVERBS = [
+  ["1:7","Fear of the Lord is the foundation of true knowledge, but fools despise wisdom and discipline. (NLT)"],
+  ["2:6","For the Lord grants wisdom! From his mouth come knowledge and understanding. (NLT)"],
+  ["3:5","Trust in the Lord with all your heart; do not depend on your own understanding. (NLT)"],
+  ["3:6","Seek his will in all you do, and he will show you which path to take. (NLT)"],
+  ["4:7","Getting wisdom is the wisest thing you can do! And whatever else you do, develop good judgment. (NLT)"],
+  ["4:23","Guard your heart above all else, for it determines the course of your life. (NLT)"],
+  ["5:21","For the Lord sees clearly what a man does, examining every path he takes. (NLT)"],
+  ["6:20","My son, obey your father's commands, and don't neglect your mother's instruction. (NLT)"],
+  ["7:2","Obey my commands and live! Guard my instructions as you guard your own eyes. (NLT)"],
+  ["8:11","For wisdom is far more valuable than rubies. Nothing you desire can compare with it. (NLT)"],
+  ["9:10","Fear of the Lord is the foundation of wisdom. Knowledge of the Holy One results in good judgment. (NLT)"],
+  ["10:12","Hatred stirs up quarrels, but love makes up for all offenses. (NLT)"],
+  ["10:19","Too much talk leads to sin. Be sensible and keep your mouth shut. (NLT)"],
+  ["11:2","Pride leads to disgrace, but with humility comes wisdom. (NLT)"],
+  ["12:1","To learn, you must love discipline; it is stupid to hate correction. (NLT)"],
+  ["12:17","An honest witness tells the truth, but a false witness tells lies. (NLT)"],
+  ["13:20","Walk with the wise and become wise; associate with fools and get in trouble. (NLT)"],
+  ["14:29","People with understanding control their anger; a hot temper shows great foolishness. (NLT)"],
+  ["15:1","A gentle answer deflects anger, but harsh words make tempers flare. (NLT)"],
+  ["15:3","The Lord is watching everywhere, keeping his eye on both the evil and the good. (NLT)"],
+  ["16:3","Commit your actions to the Lord, and your plans will succeed. (NLT)"],
+  ["16:18","Pride goes before destruction, and haughtiness before a fall. (NLT)"],
+  ["17:17","A friend is always loyal, and a brother is born to help in time of need. (NLT)"],
+  ["18:10","The name of the Lord is a strong fortress; the godly run to him and are safe. (NLT)"],
+  ["19:17","If you help the poor, you are lending to the Lord — and he will repay you! (NLT)"],
+  ["20:11","Even children are known by the way they act, whether their conduct is pure, and whether it is right. (NLT)"],
+  ["21:2","People may be right in their own eyes, but the Lord examines their heart. (NLT)"],
+  ["22:6","Direct your children onto the right path, and when they are older, they will not leave it. (NLT)"],
+  ["23:25","So give your father and mother joy! May she who gave you birth be happy. (NLT)"],
+  ["27:17","As iron sharpens iron, so a friend sharpens a friend. (NLT)"],
+  ["28:13","People who conceal their sins will not prosper, but if they confess and turn from them, they will receive mercy. (NLT)"],
+  ["30:5","Every word of God proves true. He is a shield to all who come to him for protection. (NLT)"],
+  ["31:8","Speak up for those who cannot speak for themselves; ensure justice for those being crushed. (NLT)"],
+  ["10:4","Lazy people are soon poor; hard workers get rich. (NLT)"],
+  ["12:24","Work hard and become a leader; be lazy and become a slave. (NLT)"],
+  ["13:4","Lazy people want much but get little, but those who work hard will prosper. (NLT)"],
+  ["17:9","Love prospers when a fault is forgiven, but dwelling on it separates close friends. (NLT)"],
+  ["18:21","The tongue can bring death or life; those who love to talk will reap the consequences. (NLT)"],
+  ["19:11","Sensible people control their temper; they earn respect by overlooking wrongs. (NLT)"],
+  ["20:7","The godly walk with integrity; blessed are their children who follow them. (NLT)"],
+  ["21:5","Good planning and hard work lead to prosperity, but hasty shortcuts lead to poverty. (NLT)"],
+  ["24:14","In the same way, wisdom is sweet to your soul. If you find it, you will have a bright future, and your hopes will not be cut short. (NLT)"],
+  ["25:11","Timely advice is lovely, like golden apples in a silver basket. (NLT)"],
+  ["3:27","Do not withhold good from those who deserve it when it's in your power to help them. (NLT)"],
+  ["15:13","A glad heart makes a happy face; a broken heart crushes the spirit. (NLT)"],
+  ["16:9","We can make our plans, but the Lord determines our steps. (NLT)"],
+  ["17:22","A cheerful heart is good medicine, but a broken spirit saps a person's strength. (NLT)"],
+  ["22:11","Whoever loves a pure heart and gracious speech will have the king as a friend. (NLT)"],
+  ["24:10","If you fail under pressure, your strength is too small. (NLT)"]
+];
+
+function getDailyVerse() {
+  // Use days since a fixed epoch so it's consistent for everyone on the same day
+  const epoch = new Date('2024-01-01T00:00:00Z');
+  const now = new Date();
+  const localMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  const days = Math.floor((localMidnight - epoch) / 86400000);
+  return PROVERBS[((days % PROVERBS.length) + PROVERBS.length) % PROVERBS.length];
+}
+const [vref, vtxt] = getDailyVerse();
+document.getElementById('vref').textContent = 'Proverbs ' + vref;
+document.getElementById('vtext').textContent = vtxt;
+
+// ═══════════════════════════════════════
+// STATE — keyed by child+day, persisted in localStorage
+// ═══════════════════════════════════════
+const MONTH_KEY = () => { const d=new Date(); return d.getFullYear()+'-'+(d.getMonth()+1); };
+
+function stateKey(child, day) { return 'fp_' + child + '_' + day + '_' + MONTH_KEY(); }
+
+function loadState(child, day) {
+  try { return JSON.parse(localStorage.getItem(stateKey(child,day))) || {}; } catch(e){ return {}; }
+}
+function saveState(child, day, state) {
+  localStorage.setItem(stateKey(child,day), JSON.stringify(state));
+}
+
+// Monthly best for kickups
+function kickupBestKey(child) { return 'fp_ku_best_' + child + '_' + MONTH_KEY(); }
+function getKuBest(child) { return parseInt(localStorage.getItem(kickupBestKey(child))||'0'); }
+function setKuBest(child, v) { localStorage.setItem(kickupBestKey(child), v); }
+
+// Monthly best for dribble time (lower=better), passing clean contacts
+function monthlyBestKey(child, drill) { return 'fp_best_'+child+'_'+drill+'_'+MONTH_KEY(); }
+
+// ═══════════════════════════════════════
+// GOAL NET SVG (kid-friendly, visual net)
+// ═══════════════════════════════════════
+// 3×3 zones: TL TC TR / ML MC MR / BL BC BR
+// Corners: TL TR BL BR = 1 pt  |  others = 0 pt
+// States per zone: '' | 'corner' | 'mid' | 'miss'
+const ZONE_LABELS = ['Top Left','Top','Top Right','Left','Centre','Right','Bot Left','Bottom','Bot Right'];
+const CORNER_IDX = [0,2,6,8];
+const W=200, H=130, P=6;
+const cols=[0,1,2], rows=[0,1,2];
+const ZW=(W-2*P)/3, ZH=(H-2*P)/3;
+
+function makeGoalSVG(id) {
+  const ns='http://www.w3.org/2000/svg';
+  const svg=document.createElementNS(ns,'svg');
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  svg.setAttribute('width',W); svg.setAttribute('height',H);
+  svg.classList.add('goal-svg');
+
+  // Net background
+  const bg=document.createElementNS(ns,'rect');
+  bg.setAttribute('x',0);bg.setAttribute('y',0);bg.setAttribute('width',W);bg.setAttribute('height',H);
+  bg.setAttribute('rx',6);bg.setAttribute('fill','#E8F4FF');bg.setAttribute('stroke','#B0CCE8');bg.setAttribute('stroke-width','2');
+  svg.appendChild(bg);
+
+  // Net lines
+  for(let i=1;i<3;i++){
+    const v=document.createElementNS(ns,'line');
+    v.setAttribute('x1',P+i*ZW);v.setAttribute('y1',P);v.setAttribute('x2',P+i*ZW);v.setAttribute('y2',H-P);
+    v.setAttribute('stroke','#B0CCE8');v.setAttribute('stroke-width','1');v.setAttribute('stroke-dasharray','3,3');
+    svg.appendChild(v);
+    const h=document.createElementNS(ns,'line');
+    h.setAttribute('x1',P);h.setAttribute('y1',P+i*ZH);h.setAttribute('x2',W-P);h.setAttribute('y2',P+i*ZH);
+    h.setAttribute('stroke','#B0CCE8');h.setAttribute('stroke-width','1');h.setAttribute('stroke-dasharray','3,3');
+    svg.appendChild(h);
+  }
+
+  // Goal posts (left, right, top bar)
+  const post=document.createElementNS(ns,'rect');
+  post.setAttribute('x',P-3);post.setAttribute('y',P-3);post.setAttribute('width',W-2*P+6);post.setAttribute('height',H-2*P+6);
+  post.setAttribute('rx',4);post.setAttribute('fill','none');post.setAttribute('stroke','#4A7CA5');post.setAttribute('stroke-width','4');
+  svg.appendChild(post);
+
+  // Zones
+  for(let zi=0;zi<9;zi++){
+    const row=Math.floor(zi/3), col=zi%3;
+    const x=P+col*ZW, y=P+row*ZH;
+    const isCorner=CORNER_IDX.includes(zi);
+
+    const g=document.createElementNS(ns,'g');
+    g.classList.add('gz');
+    g.dataset.zone=zi;
+    g.dataset.state='';
+
+    const fill=document.createElementNS(ns,'rect');
+    fill.setAttribute('x',x+1);fill.setAttribute('y',y+1);
+    fill.setAttribute('width',ZW-2);fill.setAttribute('height',ZH-2);
+    fill.setAttribute('rx',3);fill.setAttribute('fill',isCorner?'#F5C542':'#5BC4A0');
+    fill.classList.add('gz-fill');
+    g.appendChild(fill);
+
+    // Star for corners, dot for middle
+    const icon=document.createElementNS(ns,'text');
+    icon.setAttribute('x',x+ZW/2);icon.setAttribute('y',y+ZH/2-6);
+    icon.setAttribute('text-anchor','middle');icon.setAttribute('dominant-baseline','central');
+    icon.setAttribute('font-size','14');icon.setAttribute('fill','#4A7CA5');icon.setAttribute('opacity','0.5');
+    icon.textContent=isCorner?'⭐':'•';
+    g.appendChild(icon);
+
+    const lbl=document.createElementNS(ns,'text');
+    lbl.setAttribute('x',x+ZW/2);lbl.setAttribute('y',y+ZH/2+8);
+    lbl.classList.add('gz-label');lbl.setAttribute('fill','#4A7CA5');lbl.setAttribute('opacity','0.7');
+    lbl.setAttribute('font-size','9');lbl.textContent=isCorner?'2 pt':SIDE_IDX.includes(zi)?'1 pt':'0';
+    g.appendChild(lbl);
+
+    g.addEventListener('click',()=>cycleZone(g,id));
+    svg.appendChild(g);
+  }
+  return svg;
+}
+
+function cycleZone(g, gridId) {
+  const states=['','corner','mid','miss'];
+  const cur=g.dataset.state||'';
+  const idx=states.indexOf(cur);
+  const next=states[(idx+1)%states.length];
+  g.dataset.state=next;
+  g.className='gz'+(next?' state-'+next:'');
+  // update label
+  const zi=parseInt(g.dataset.zone);
+  const isCorner=CORNER_IDX.includes(zi);
+  const lblEl=g.querySelector('.gz-label');
+  const iconEl=g.querySelectorAll('text')[0];
+  if(next===''){
+    lblEl.textContent=isCorner?'1 pt':'0 pt';
+    iconEl.textContent=isCorner?'⭐':'•';
+    iconEl.setAttribute('fill','#4A7CA5');lblEl.setAttribute('fill','#4A7CA5');
+    iconEl.setAttribute('opacity','0.5');lblEl.setAttribute('opacity','0.7');
+  } else if(next==='corner'){
+    lblEl.textContent='⚽ 2!';iconEl.textContent='🎯';
+    iconEl.setAttribute('fill','#8A6020');lblEl.setAttribute('fill','#8A6020');
+    iconEl.setAttribute('opacity','1');lblEl.setAttribute('opacity','1');
+  } else if(next==='mid'){
+    lblEl.textContent='✓ 0';iconEl.textContent='✓';
+    iconEl.setAttribute('fill','#1B7A5E');lblEl.setAttribute('fill','#1B7A5E');
+    iconEl.setAttribute('opacity','1');lblEl.setAttribute('opacity','1');
+  } else {
+    lblEl.textContent='✗';iconEl.textContent='✗';
+    iconEl.setAttribute('fill','#C4461E');lblEl.setAttribute('fill','#C4461E');
+    iconEl.setAttribute('opacity','1');lblEl.setAttribute('opacity','1');
+  }
+  updateGoalScore(gridId);
+}
+
+function getGoalScore(gridId) {
+  const wrap=document.getElementById(gridId);
+  if(!wrap) return {pts:0,shots:0};
+  let pts=0,shots=0;
+  wrap.querySelectorAll('.gz').forEach((g,zi)=>{
+    const st=g.dataset.state||'';
+    const zi2=parseInt(g.dataset.zone);
+    if(st==='corner'){shots++;pts+=zonePoints(zi2);}
+    else if(st==='mid'){shots++;pts+=SIDE_IDX.includes(zi2)?1:0;}
+    else if(st==='miss'){shots++;}
+  });
+  return {pts,shots};
+}
+
+function updateGoalScore(gridId) {
+  const {pts,shots}=getGoalScore(gridId);
+  const scoreEl=document.getElementById(gridId+'-score');
+  if(scoreEl) scoreEl.textContent=pts+' pts — '+shots+' shots';
+}
+
+function getGridStates(gridId) {
+  const wrap=document.getElementById(gridId);
+  if(!wrap) return [];
+  return Array.from(wrap.querySelectorAll('.gz')).map(g=>g.dataset.state||'');
+}
+
+function setGridStates(gridId, states) {
+  if(!states||!states.length) return;
+  const wrap=document.getElementById(gridId);
+  if(!wrap) return;
+  wrap.querySelectorAll('.gz').forEach((g,i)=>{
+    if(states[i]!==undefined){
+      // simulate click from empty to states[i]
+      const target=states[i];
+      g.dataset.state='';g.className='gz';
+      if(target){
+        const allStates=['','corner','mid','miss'];
+        let cur='';
+        while(cur!==target){
+          const idx=allStates.indexOf(cur);
+          cur=allStates[(idx+1)%allStates.length];
+          // apply
+          g.dataset.state=cur;
+          g.className='gz'+(cur?' state-'+cur:'');
+        }
+        // refresh labels
+        cycleZone(g,'dummy'); // triggers label update then undo one step... use direct approach
+        // reset and set properly
+        const zi=parseInt(g.dataset.zone);
+        const isC=CORNER_IDX.includes(zi);
+        const lblEl=g.querySelector('.gz-label');
+        const iconEl=g.querySelectorAll('text')[0];
+        if(cur===''){
+          lblEl.textContent=isC?'1 pt':'0 pt';iconEl.textContent=isC?'⭐':'•';
+          iconEl.setAttribute('fill','#4A7CA5');lblEl.setAttribute('fill','#4A7CA5');
+          iconEl.setAttribute('opacity','0.5');lblEl.setAttribute('opacity','0.7');
+        } else if(cur==='corner'){
+          lblEl.textContent='⚽ 2!';iconEl.textContent='🎯';
+          iconEl.setAttribute('fill','#8A6020');lblEl.setAttribute('fill','#8A6020');
+          iconEl.setAttribute('opacity','1');lblEl.setAttribute('opacity','1');
+        } else if(cur==='mid'){
+          lblEl.textContent='✓ 0';iconEl.textContent='✓';
+          iconEl.setAttribute('fill','#1B7A5E');lblEl.setAttribute('fill','#1B7A5E');
+          iconEl.setAttribute('opacity','1');lblEl.setAttribute('opacity','1');
+        } else {
+          lblEl.textContent='✗';iconEl.textContent='✗';
+          iconEl.setAttribute('fill','#C4461E');lblEl.setAttribute('fill','#C4461E');
+          iconEl.setAttribute('opacity','1');lblEl.setAttribute('opacity','1');
+        }
+      }
+    }
+  });
+  updateGoalScore(gridId);
+}
+
+// ═══════════════════════════════════════
+// BUILD DAY HTML
+// ═══════════════════════════════════════
+const PIERRE_DAYS = {
+  mon: { learningLabel:'Write your story or diary entry today', learningLinks:[
+    {t:'📄 Google Doc',u:'https://docs.new',c:'lb-blue'},{t:'📝 Word Online',u:'https://word.new',c:'lb-blue'}
+  ]},
+  tue: { learningLabel:'Coding — open Scratch and build something!', learningLinks:[
+    {t:'🖥️ Open Scratch',u:'https://scratch.mit.edu/projects/editor',c:'lb-blue'},
+    {t:'▶ Scratch Tutorial',u:'https://www.youtube.com/results?search_query=scratch+coding+for+kids+beginners',c:'lb-blue'}
+  ]},
+  wed: { learningLabel:'Excel — open your quiz or build a new challenge', learningLinks:[
+    {t:'📊 Excel Online',u:'https://www.microsoft365.com/launch/excel',c:'lb-blue'},
+    {t:'▶ Excel for Kids',u:'https://www.youtube.com/results?search_query=excel+for+kids+tutorial',c:'lb-blue'}
+  ]},
+  thu: { learningLabel:'Write your story or diary — what did you do today?', learningLinks:[
+    {t:'📄 Google Doc',u:'https://docs.new',c:'lb-blue'},{t:'📝 Word Online',u:'https://word.new',c:'lb-blue'}
+  ]},
+  fri: { learningLabel:'Marketing — study 2 adverts and write why they work', learningLinks:[
+    {t:'🎨 Make an Ad (Canva)',u:'https://www.canva.com/create/posters/',c:'lb-coral'},
+    {t:'▶ What is Marketing?',u:'https://www.youtube.com/results?search_query=marketing+for+kids+advertising+basics',c:'lb-coral'}
+  ]},
+};
+
+function buildPierreDay(day) {
+  const cfg = PIERRE_DAYS[day];
+  const isWed = day==='wed';
+  const linksHtml = cfg.learningLinks.map(l=>`<a href="${l.u}" target="_blank" class="lb ${l.c}">${l.t}</a>`).join('');
+  return `
+  <div class="month-banner" id="pierre-${day}-monthbanner">
+    <span>📅</span><span><strong id="pierre-${day}-monthname"></strong> — scores save automatically and reset each new month</span>
+  </div>
+  <div class="reset-bar"><button class="rst-btn" onclick="resetDay('pierre','${day}')">↺ Reset today</button></div>
+
+  <!-- MORNING -->
+  <div class="sec" id="pierre-${day}-sec-morning">
+    <div class="sec-head" style="background:var(--gold-p);border-bottom-color:var(--gold-l)">
+      <span>🌅</span><h3 style="color:#8A6020">Morning</h3>
+      <span class="prog" id="pierre-${day}-prog-morning">0/2</span>
+    </div>
+    <div class="tr" id="pierre-${day}-r-bible">
+      <input type="checkbox" class="cb" id="pierre-${day}-bible" onchange="onCheck('pierre','${day}','bible','morning',2)">
+      <div><div class="tl">📖 Read today's Bible verse</div></div>
+    </div>
+    <div class="tr" id="pierre-${day}-r-tidy1">
+      <input type="checkbox" class="cb" id="pierre-${day}-tidy1" onchange="onCheck('pierre','${day}','tidy1','morning',2)">
+      <div class="tl">🛏️ Tidy your bedroom</div>
+    </div>
+  </div>
+
+  <!-- LEARNING -->
+  <div class="sec" id="pierre-${day}-sec-learning">
+    <div class="sec-head" style="background:var(--blue-p);border-bottom-color:var(--blue-l)">
+      <span>💻</span><h3 style="color:var(--blue)">After School — Learning</h3>
+      <span class="prog" id="pierre-${day}-prog-learning">0/1</span>
+    </div>
+    <div class="tr col" id="pierre-${day}-r-learning">
+      <div class="tr-top">
+        <input type="checkbox" class="cb" id="pierre-${day}-learning" onchange="onCheck('pierre','${day}','learning','learning',1)">
+        <div class="tl">${cfg.learningLabel}</div>
+      </div>
+      <div class="links">${linksHtml}</div>
+    </div>
+  </div>
+
+  <!-- FRUIT & VEG -->
+  <div class="sec" id="pierre-${day}-sec-fruitveg">
+    <div class="sec-head" style="background:#F0FAF0;border-bottom-color:#C8E6C8">
+      <span>🍎</span><h3 style="color:#2E7D32">After School — Eat Well</h3>
+      <span class="prog" id="pierre-${day}-prog-fruitveg">0/1</span>
+    </div>
+    <div class="tr" id="pierre-${day}-r-fruitveg">
+      <input type="checkbox" class="cb" id="pierre-${day}-fruitveg" onchange="onCheck('pierre','${day}','fruitveg','fruitveg',1)">
+      <div class="tl">🍎🥦 Eat one fruit <strong>and</strong> one vegetable today</div>
+    </div>
+  </div>
+
+  <!-- FOOTBALL -->
+  <div class="sec">
+    <div class="sec-head" style="background:var(--coral-p);border-bottom-color:var(--coral-l)">
+      <span>⚽</span><h3 style="color:var(--coral)">Football Drills</h3>
+      <span class="prog" id="pierre-${day}-prog-football">0 pts</span>
+    </div>
+    <div class="score-note">🎯 Tap the goal to record each shot. <span class="badge badge-gold">⭐⭐ Corner = 2 pts</span> <span class="badge badge-gray">Side = 1 pt</span> <span class="badge" style="background:#e8e8e8;color:#888">Centre = 0</span> <span class="badge badge-red">✗ Miss</span></div>
+
+    <div class="sub-lbl">⬅️ Left foot shooting</div>
+    <div class="tr" style="align-items:flex-start;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div id="pierre-${day}-lfs"></div>
+        <div class="goal-score" id="pierre-${day}-lfs-score">0 pts — 0 shots</div>
+      </div>
+      <div class="goal-info">Kick with your <strong>left foot</strong> only.<br>⭐ Aim for the corners — that's 1 point!<br>Tap the square where the ball went.</div>
+    </div>
+
+    <div class="sub-lbl">➡️ Right foot shooting</div>
+    <div class="tr" style="align-items:flex-start;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div id="pierre-${day}-rfs"></div>
+        <div class="goal-score" id="pierre-${day}-rfs-score">0 pts — 0 shots</div>
+      </div>
+      <div class="goal-info">Kick with your <strong>right foot</strong> only.<br>Same rules — corners score!<br>Try to get the same score as your left foot.</div>
+    </div>
+
+    <div class="sub-lbl">🔄 Kickups — beat your record!</div>
+    <div class="tr" style="flex-wrap:wrap;gap:24px;">
+      <div>
+        <div class="ku-big" id="pierre-${day}-ku-disp">0</div>
+        <div class="ku-best" id="pierre-${day}-ku-best">🏆 Best this month: <span id="pierre-${day}-ku-bestval">0</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="ctr">
+          <button class="ctr-btn" onclick="kuAdj('pierre','${day}',-1)">−</button>
+          <span class="ctr-val" id="pierre-${day}-ku-val">0</span>
+          <button class="ctr-btn" onclick="kuAdj('pierre','${day}',1)">+</button>
+        </div>
+        <button class="save-btn" onclick="kuSave('pierre','${day}')">💾 Save this run</button>
+      </div>
+      <div class="goal-info">Do as many kickups as you can.<br>Press + for each one, then tap Save.<br>Try to beat your monthly best! 🏆</div>
+    </div>
+
+    <div class="sub-lbl">⬅️ Left foot dribbling — how fast? (seconds)</div>
+    <div class="tr" style="gap:20px;flex-wrap:wrap;">
+      <div class="ctr-item">
+        <div class="ctr">
+          <button class="ctr-btn" onclick="ctrAdj('pierre-${day}-ldrib',-1,'pierre','${day}','football')">−</button>
+          <span class="ctr-val" id="pierre-${day}-ldrib">0</span>
+          <button class="ctr-btn" onclick="ctrAdj('pierre-${day}-ldrib',1,'pierre','${day}','football')">+</button>
+        </div>
+        <div class="ctr-lbl">seconds</div>
+        <div class="ctr-lbl" id="pierre-${day}-ldrib-best" style="color:var(--gold)"></div>
+      </div>
+      <div class="goal-info">Set up 5 cones or bottles in a line.<br>Dribble through with your <strong>left foot only</strong>.<br>Time yourself — lower is better! ⏱️</div>
+    </div>
+
+    <div class="sub-lbl">⬅️ Left foot passing — clean passes out of 10</div>
+    <div class="tr" style="gap:20px;flex-wrap:wrap;">
+      <div class="ctr-item">
+        <div class="ctr">
+          <button class="ctr-btn" onclick="ctrAdj('pierre-${day}-lpass',-1,'pierre','${day}','football')">−</button>
+          <span class="ctr-val" id="pierre-${day}-lpass">0</span>
+          <button class="ctr-btn" onclick="ctrAdj('pierre-${day}-lpass',1,'pierre','${day}','football')">+</button>
+        </div>
+        <div class="ctr-lbl">clean / 10</div>
+        <div class="ctr-lbl" id="pierre-${day}-lpass-best" style="color:var(--gold)"></div>
+      </div>
+      <div class="goal-info">Pass to a wall or with someone.<br>Count only the clean, good passes.<br>10 passes — how many were clean?</div>
+    </div>
+
+    <div class="sub-lbl">➡️ Right foot passing</div>
+    <div class="tr" id="pierre-${day}-r-rpass">
+      <input type="checkbox" class="cb" id="pierre-${day}-rpass" onchange="onCheck('pierre','${day}','rpass','football',0)">
+      <div class="tl">✅ Done right foot passing practice (10 passes)</div>
+    </div>
+
+    <div class="sub-lbl">➡️ Right foot dribbling</div>
+    <div class="tr" id="pierre-${day}-r-rdrib">
+      <input type="checkbox" class="cb" id="pierre-${day}-rdrib" onchange="onCheck('pierre','${day}','rdrib','football',0)">
+      <div class="tl">✅ Done right foot dribbling through 5 cones</div>
+    </div>
+  </div>
+
+  <!-- AFTER SCHOOL TIDY -->
+  <div class="sec" id="pierre-${day}-sec-tidy2">
+    <div class="sec-head" style="background:var(--teal-p);border-bottom-color:var(--teal-l)">
+      <span>🧹</span><h3 style="color:var(--teal)">After School — Tidy Up</h3>
+      <span class="prog" id="pierre-${day}-prog-tidy2">0/1</span>
+    </div>
+    <div class="tr" id="pierre-${day}-r-tidy2">
+      <input type="checkbox" class="cb" id="pierre-${day}-tidy2" onchange="onCheck('pierre','${day}','tidy2','tidy2',1)">
+      <div class="tl">🧹 Tidy sitting room and your bedroom (20 minutes)</div>
+    </div>
+  </div>
+
+  <!-- EVENING -->
+  <div class="sec" id="pierre-${day}-sec-evening">
+    <div class="sec-head" style="background:var(--cream2);border-bottom-color:var(--bdr)">
+      <span>🌙</span><h3 style="color:var(--ink2)">Evening</h3>
+      <span class="prog" id="pierre-${day}-prog-evening">0/2</span>
+    </div>
+    <div class="tr col" id="pierre-${day}-r-podcast">
+      <div class="tr-top">
+        <input type="checkbox" class="cb" id="pierre-${day}-podcast" onchange="onCheck('pierre','${day}','podcast','evening',2)">
+        <div class="tl">🎧 Listen to a Christian podcast or message</div>
+      </div>
+      <div class="links">
+        <a href="https://www.keysforkids.org/radio" target="_blank" class="lb lb-gold">🎧 Keys for Kids</a>
+        <a href="https://podcasts.apple.com/us/podcast/bible-for-kids/id1450956156" target="_blank" class="lb lb-gold">📻 Bible for Kids</a>
+        <a href="https://www.youtube.com/results?search_query=christian+message+for+kids+8+year+old" target="_blank" class="lb lb-gold">▶ YouTube Message</a>
+      </div>
+    </div>
+    <div class="tr" id="pierre-${day}-r-tidy3">
+      <input type="checkbox" class="cb" id="pierre-${day}-tidy3" onchange="onCheck('pierre','${day}','tidy3','evening',2)">
+      <div class="tl">🧹 Tidy bedroom and sitting room before bed</div>
+    </div>
+  </div>`;
+}
+
+
+const THIAGO_WRITING = {
+  mon: {
+    icon: '✏️',
+    task: 'Copy your name 5 times, then write it once from memory',
+    links: '<a href="https://www.twinkl.co.uk/search?term=name+writing+eyfs" target="_blank" class="lb lb-teal">📄 Name Writing</a><a href="https://www.youtube.com/results?search_query=how+to+write+my+name+kids" target="_blank" class="lb lb-teal">▶ Video Guide</a>'
+  },
+  tue: {
+    icon: '🔡',
+    task: 'Write all the letters a–z in order — try from memory first!',
+    links: '<a href="https://www.twinkl.co.uk/search?term=alphabet+writing+worksheet+reception" target="_blank" class="lb lb-teal">📄 Alphabet Sheet</a><a href="https://www.youtube.com/results?search_query=alphabet+song+writing+kids" target="_blank" class="lb lb-teal">▶ Alphabet Song</a>'
+  },
+  wed: {
+    icon: '📖',
+    task: 'Write 3 words from your phonics lesson today (ask someone to say them out loud)',
+    links: '<a href="https://www.phonicshero.com" target="_blank" class="lb lb-teal">🦸 Phonics Hero</a><a href="https://www.twinkl.co.uk/search?term=cvc+words+phase+2+writing" target="_blank" class="lb lb-teal">📄 Word Cards</a>'
+  },
+  thu: {
+    icon: '🎨',
+    task: 'Draw a picture of something you like, then write its name underneath',
+    links: '<a href="https://www.youtube.com/results?search_query=how+to+draw+for+kids+easy" target="_blank" class="lb lb-teal">▶ How to Draw</a><a href="https://www.twinkl.co.uk/search?term=label+the+picture+eyfs" target="_blank" class="lb lb-teal">📄 Label a Picture</a>'
+  },
+  fri: {
+    icon: '📝',
+    task: 'Write one sentence about your week — e.g. "I played football." Then read it aloud',
+    links: '<a href="https://www.twinkl.co.uk/search?term=simple+sentence+writing+reception" target="_blank" class="lb lb-teal">📄 Sentence Writing</a><a href="https://www.youtube.com/results?search_query=writing+sentences+reception+year+1" target="_blank" class="lb lb-teal">▶ How to Write a Sentence</a>'
+  }
+};
+function buildThiagoDay(day) {
+  return `
+  <div class="month-banner">
+    <span>📅</span><span><strong id="thiago-${day}-monthname"></strong> — scores save automatically and reset each new month</span>
+  </div>
+  <div class="reset-bar"><button class="rst-btn" onclick="resetDay('thiago','${day}')">↺ Reset today</button></div>
+
+  <!-- MORNING -->
+  <div class="sec" id="thiago-${day}-sec-morning">
+    <div class="sec-head" style="background:var(--gold-p);border-bottom-color:var(--gold-l)">
+      <span>🌅</span><h3 style="color:#8A6020">Morning</h3>
+      <span class="prog" id="thiago-${day}-prog-morning">0/2</span>
+    </div>
+    <div class="tr" id="thiago-${day}-r-bible">
+      <input type="checkbox" class="cb" id="thiago-${day}-bible" onchange="onCheck('thiago','${day}','bible','morning',2)">
+      <div class="tl">📖 Listen to today's Bible verse</div>
+    </div>
+    <div class="tr" id="thiago-${day}-r-tidy1">
+      <input type="checkbox" class="cb" id="thiago-${day}-tidy1" onchange="onCheck('thiago','${day}','tidy1','morning',2)">
+      <div class="tl">🛏️ Tidy your bedroom</div>
+    </div>
+  </div>
+
+  <!-- LEARNING -->
+  <div class="sec" id="thiago-${day}-sec-learning">
+    <div class="sec-head" style="background:var(--blue-p);border-bottom-color:var(--blue-l)">
+      <span>📚</span><h3 style="color:var(--blue)">After School — Reading &amp; Writing</h3>
+      <span class="prog" id="thiago-${day}-prog-learning">0/2</span>
+    </div>
+    <div class="tr col" id="thiago-${day}-r-phonics">
+      <div class="tr-top">
+        <input type="checkbox" class="cb" id="thiago-${day}-phonics" onchange="onCheck('thiago','${day}','phonics','learning',2)">
+        <div class="tl">🔤 Phonics — practice your letter sounds (20 min)</div>
+      </div>
+      <div class="links">
+        <a href="https://www.readingeggs.com" target="_blank" class="lb lb-blue">🥚 Reading Eggs</a>
+        <a href="https://www.phonicshero.com" target="_blank" class="lb lb-blue">🦸 Phonics Hero</a>
+        <a href="https://www.youtube.com/results?search_query=alphablocks+phonics" target="_blank" class="lb lb-blue">▶ Alphablocks</a>
+      </div>
+    </div>
+    <div class="tr col" id="thiago-${day}-r-writing">
+      <div class="tr-top">
+        <input type="checkbox" class="cb" id="thiago-${day}-writing" onchange="onCheck('thiago','${day}','writing','learning',2)">
+        <div class="tl">${THIAGO_WRITING[day].icon} ${THIAGO_WRITING[day].task}</div>
+      </div>
+      <div class="links">${THIAGO_WRITING[day].links}</div>
+    </div>
+  </div>
+
+  <!-- FRUIT & VEG -->
+  <div class="sec" id="thiago-${day}-sec-fruitveg">
+    <div class="sec-head" style="background:#F0FAF0;border-bottom-color:#C8E6C8">
+      <span>🍎</span><h3 style="color:#2E7D32">After School — Eat Well</h3>
+      <span class="prog" id="thiago-${day}-prog-fruitveg">0/1</span>
+    </div>
+    <div class="tr" id="thiago-${day}-r-fruitveg">
+      <input type="checkbox" class="cb" id="thiago-${day}-fruitveg" onchange="onCheck('thiago','${day}','fruitveg','fruitveg',1)">
+      <div class="tl">🍎🥦 Eat one fruit <strong>and</strong> one vegetable today</div>
+    </div>
+  </div>
+
+  <!-- FOOTBALL -->
+  <div class="sec">
+    <div class="sec-head" style="background:var(--coral-p);border-bottom-color:var(--coral-l)">
+      <span>⚽</span><h3 style="color:var(--coral)">Football Drills</h3>
+      <span class="prog" id="thiago-${day}-prog-football">0 pts</span>
+    </div>
+    <div class="score-note">🎯 Tap the goal to show where the ball went! <span class="badge badge-gold">⭐⭐ Corner = 2 pts</span> <span class="badge badge-gray">Side = 1 pt</span> <span class="badge" style="background:#e8e8e8;color:#888">Centre = 0</span></div>
+
+    <div class="sub-lbl">⬅️ Left foot shooting</div>
+    <div class="tr" style="align-items:flex-start;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div id="thiago-${day}-lfs"></div>
+        <div class="goal-score" id="thiago-${day}-lfs-score">0 pts — 0 shots</div>
+      </div>
+      <div class="goal-info">Kick with your <strong>left foot</strong>!<br>⭐ Try to score in the corners!<br>Tap where the ball went.</div>
+    </div>
+
+    <div class="sub-lbl">➡️ Right foot shooting</div>
+    <div class="tr" style="align-items:flex-start;gap:20px;flex-wrap:wrap;">
+      <div>
+        <div id="thiago-${day}-rfs"></div>
+        <div class="goal-score" id="thiago-${day}-rfs-score">0 pts — 0 shots</div>
+      </div>
+      <div class="goal-info">Now kick with your <strong>right foot</strong>!<br>Same game — aim for the corners! ⭐</div>
+    </div>
+
+    <div class="sub-lbl">🔄 Kickups — can you do 3 in a row?</div>
+    <div class="tr" style="flex-wrap:wrap;gap:24px;">
+      <div>
+        <div class="ku-big" id="thiago-${day}-ku-disp">0</div>
+        <div class="ku-best" id="thiago-${day}-ku-best">🏆 Best this month: <span id="thiago-${day}-ku-bestval">0</span></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:8px">
+        <div class="ctr">
+          <button class="ctr-btn" onclick="kuAdj('thiago','${day}',-1)">−</button>
+          <span class="ctr-val" id="thiago-${day}-ku-val">0</span>
+          <button class="ctr-btn" onclick="kuAdj('thiago','${day}',1)">+</button>
+        </div>
+        <button class="save-btn" onclick="kuSave('thiago','${day}')">💾 Save this run</button>
+      </div>
+      <div class="goal-info">Can you do 3 kickups in a row?<br>Press + for each one, then Save!<br>Try to beat your best! 🏆</div>
+    </div>
+
+    <div class="sub-lbl">⬅️ Left foot dribbling — how fast? (seconds)</div>
+    <div class="tr" style="gap:20px;flex-wrap:wrap;">
+      <div class="ctr-item">
+        <div class="ctr">
+          <button class="ctr-btn" onclick="ctrAdj('thiago-${day}-ldrib',-1,'thiago','${day}','football')">−</button>
+          <span class="ctr-val" id="thiago-${day}-ldrib">0</span>
+          <button class="ctr-btn" onclick="ctrAdj('thiago-${day}-ldrib',1,'thiago','${day}','football')">+</button>
+        </div>
+        <div class="ctr-lbl">seconds</div>
+        <div class="ctr-lbl" id="thiago-${day}-ldrib-best" style="color:var(--gold)"></div>
+      </div>
+      <div class="goal-info">Weave through 5 cones with your left foot only!<br>Time yourself — try to go faster each time ⏱️</div>
+    </div>
+
+    <div class="sub-lbl">⬅️ Left foot passing — good passes out of 5</div>
+    <div class="tr" style="gap:20px;flex-wrap:wrap;">
+      <div class="ctr-item">
+        <div class="ctr">
+          <button class="ctr-btn" onclick="ctrAdj('thiago-${day}-lpass',-1,'thiago','${day}','football')">−</button>
+          <span class="ctr-val" id="thiago-${day}-lpass">0</span>
+          <button class="ctr-btn" onclick="ctrAdj('thiago-${day}-lpass',1,'thiago','${day}','football')">+</button>
+        </div>
+        <div class="ctr-lbl">clean / 5</div>
+        <div class="ctr-lbl" id="thiago-${day}-lpass-best" style="color:var(--gold)"></div>
+      </div>
+      <div class="goal-info">Kick the ball to a wall or a friend with your left foot.<br>How many were good clean kicks?</div>
+    </div>
+
+    <div class="sub-lbl">➡️ Right foot passing</div>
+    <div class="tr" id="thiago-${day}-r-rpass">
+      <input type="checkbox" class="cb" id="thiago-${day}-rpass" onchange="onCheck('thiago','${day}','rpass','football',0)">
+      <div class="tl">✅ Done right foot passing (5 passes)</div>
+    </div>
+
+    <div class="sub-lbl">➡️ Right foot dribbling</div>
+    <div class="tr" id="thiago-${day}-r-rdrib">
+      <input type="checkbox" class="cb" id="thiago-${day}-rdrib" onchange="onCheck('thiago','${day}','rdrib','football',0)">
+      <div class="tl">✅ Done right foot dribbling through cones</div>
+    </div>
+  </div>
+
+  <!-- AFTER SCHOOL TIDY -->
+  <div class="sec" id="thiago-${day}-sec-tidy2">
+    <div class="sec-head" style="background:var(--teal-p);border-bottom-color:var(--teal-l)">
+      <span>🧹</span><h3 style="color:var(--teal)">After School — Tidy Up</h3>
+      <span class="prog" id="thiago-${day}-prog-tidy2">0/1</span>
+    </div>
+    <div class="tr" id="thiago-${day}-r-tidy2">
+      <input type="checkbox" class="cb" id="thiago-${day}-tidy2" onchange="onCheck('thiago','${day}','tidy2','tidy2',1)">
+      <div class="tl">🧹 Tidy sitting room and your bedroom (20 minutes)</div>
+    </div>
+  </div>
+
+  <!-- EVENING -->
+  <div class="sec" id="thiago-${day}-sec-evening">
+    <div class="sec-head" style="background:var(--cream2);border-bottom-color:var(--bdr)">
+      <span>🌙</span><h3 style="color:var(--ink2)">Evening</h3>
+      <span class="prog" id="thiago-${day}-prog-evening">0/2</span>
+    </div>
+    <div class="tr col" id="thiago-${day}-r-podcast">
+      <div class="tr-top">
+        <input type="checkbox" class="cb" id="thiago-${day}-podcast" onchange="onCheck('thiago','${day}','podcast','evening',2)">
+        <div class="tl">🎵 Listen to a Christian kids show or worship song</div>
+      </div>
+      <div class="links">
+        <a href="https://www.youtube.com/results?search_query=veggie+tales+full+episode" target="_blank" class="lb lb-gold">🥦 Veggie Tales</a>
+        <a href="https://www.minnoplus.com" target="_blank" class="lb lb-gold">✝️ Minno</a>
+        <a href="https://www.youtube.com/results?search_query=hillsong+kids+worship+songs" target="_blank" class="lb lb-gold">🎵 Hillsong Kids</a>
+      </div>
+    </div>
+    <div class="tr" id="thiago-${day}-r-tidy3">
+      <input type="checkbox" class="cb" id="thiago-${day}-tidy3" onchange="onCheck('thiago','${day}','tidy3','evening',2)">
+      <div class="tl">🧹 Tidy bedroom and sitting room before bed</div>
+    </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════
+// RENDER DAYS
+// ═══════════════════════════════════════
+const DAYS = ['mon','tue','wed','thu','fri'];
+
+function renderAllDays() {
+  const pd = document.getElementById('pierre-days');
+  const td = document.getElementById('thiago-days');
+  DAYS.forEach(day => {
+    const pdiv = document.createElement('div');
+    pdiv.className = 'day-view' + (day==='mon'?' on':'');
+    pdiv.id = 'pierre-day-'+day;
+    pdiv.innerHTML = buildPierreDay(day);
+    pd.appendChild(pdiv);
+
+    const tdiv = document.createElement('div');
+    tdiv.className = 'day-view' + (day==='mon'?' on':'');
+    tdiv.id = 'thiago-day-'+day;
+    tdiv.innerHTML = buildThiagoDay(day);
+    td.appendChild(tdiv);
+  });
+
+  // Inject SVG goal grids
+  ['pierre','thiago'].forEach(child => {
+    DAYS.forEach(day => {
+      ['lfs','rfs'].forEach(foot => {
+        const wrap = document.getElementById(child+'-'+day+'-'+foot);
+        if(wrap){ const svg=makeGoalSVG(child+'-'+day+'-'+foot); wrap.appendChild(svg); }
+      });
+    });
+  });
+
+  // Set month names and load saved state
+  const monthName = new Date().toLocaleString('default',{month:'long',year:'numeric'});
+  document.querySelectorAll('[id$="-monthname"]').forEach(el=>el.textContent=monthName);
+
+  // Load all saved states
+  ['pierre','thiago'].forEach(child => {
+    DAYS.forEach(day => loadDayState(child, day));
+  });
+
+  // Update kickup bests display
+  ['pierre','thiago'].forEach(child => {
+    DAYS.forEach(day => {
+      const bestEl = document.getElementById(child+'-'+day+'-ku-bestval');
+      if(bestEl) bestEl.textContent = getKuBest(child);
+    });
+  });
+}
+
+// ═══════════════════════════════════════
+// SAVE / LOAD STATE
+// ═══════════════════════════════════════
+function collectDayState(child, day) {
+  const state = {};
+  // checkboxes
+  ['bible','tidy1','tidy2','tidy3','fruitveg','learning','phonics','writing','podcast','rpass','rdrib'].forEach(id => {
+    const el = document.getElementById(child+'-'+day+'-'+id);
+    if(el) state[id] = el.checked;
+  });
+  // counters
+  ['ku-val','ldrib','lpass'].forEach(id => {
+    const el = document.getElementById(child+'-'+day+'-'+id);
+    if(el) state[id] = el.textContent;
+  });
+  // goal grids
+  ['lfs','rfs'].forEach(foot => {
+    const gridId = child+'-'+day+'-'+foot;
+    state['grid-'+foot] = getGridStates(gridId);
+  });
+  return state;
+}
+
+function loadDayState(child, day) {
+  const state = loadState(child, day);
+  if(!Object.keys(state).length) return;
+  // checkboxes
+  ['bible','tidy1','tidy2','tidy3','fruitveg','learning','phonics','writing','podcast','rpass','rdrib'].forEach(id => {
+    const el = document.getElementById(child+'-'+day+'-'+id);
+    if(el && state[id]!==undefined){
+      el.checked = state[id];
+      const row = document.getElementById(child+'-'+day+'-r-'+id);
+      if(row) row.classList.toggle('done', state[id]);
+    }
+  });
+  // counters
+  ['ku-val','ldrib','lpass'].forEach(id => {
+    const el = document.getElementById(child+'-'+day+'-'+id);
+    if(el && state[id]!==undefined) el.textContent = state[id];
+  });
+  // ku display
+  const kuVal = document.getElementById(child+'-'+day+'-ku-val');
+  const kuDisp = document.getElementById(child+'-'+day+'-ku-disp');
+  if(kuVal && kuDisp) kuDisp.textContent = kuVal.textContent;
+  // goal grids
+  ['lfs','rfs'].forEach(foot => {
+    if(state['grid-'+foot]) setGridStates(child+'-'+day+'-'+foot, state['grid-'+foot]);
+  });
+  // refresh all progs
+  refreshAllProgs(child, day);
+  refreshFootballProg(child, day);
+  refreshMonthlyBests(child, day);
+}
+
+function autosave(child, day) {
+  saveState(child, day, collectDayState(child, day));
+}
+
+// ═══════════════════════════════════════
+// PROGRESS INDICATORS
+// ═══════════════════════════════════════
+function refreshProg(child, day, sec, total) {
+  const secEl = document.getElementById(child+'-'+day+'-sec-'+sec);
+  const progEl = document.getElementById(child+'-'+day+'-prog-'+sec);
+  if(!secEl||!progEl) return;
+  const cbs = secEl.querySelectorAll('input[type=checkbox]');
+  const done = Array.from(cbs).filter(c=>c.checked).length;
+  progEl.textContent = done+'/'+cbs.length;
+  progEl.className='prog'+(done===cbs.length&&cbs.length>0?' done':done>0?' part':'');
+}
+function refreshAllProgs(child, day) {
+  ['morning','learning','fruitveg','tidy2','evening'].forEach(sec => refreshProg(child,day,sec));
+}
+function refreshFootballProg(child, day) {
+  const el = document.getElementById(child+'-'+day+'-prog-football');
+  if(!el) return;
+  let pts=0;
+  ['lfs','rfs'].forEach(foot=>{pts+=getGoalScore(child+'-'+day+'-'+foot).pts;});
+  el.textContent = pts+' pts';
+  el.className='prog'+(pts>0?' part':'');
+}
+function refreshMonthlyBests(child, day) {
+  // dribble best (lower=better, so we store min)
+  const ldrib = parseInt(document.getElementById(child+'-'+day+'-ldrib')?.textContent||'0');
+  const ldribBestEl = document.getElementById(child+'-'+day+'-ldrib-best');
+  if(ldribBestEl) {
+    const key = monthlyBestKey(child,'ldrib');
+    const stored = parseInt(localStorage.getItem(key)||'0');
+    if(ldrib>0 && (stored===0||ldrib<stored)) localStorage.setItem(key,ldrib);
+    const best = parseInt(localStorage.getItem(key)||'0');
+    ldribBestEl.textContent = best>0?'🏆 Best: '+best+'s':'';
+  }
+  const lpass = parseInt(document.getElementById(child+'-'+day+'-lpass')?.textContent||'0');
+  const lpassBestEl = document.getElementById(child+'-'+day+'-lpass-best');
+  if(lpassBestEl) {
+    const key = monthlyBestKey(child,'lpass');
+    const stored = parseInt(localStorage.getItem(key)||'0');
+    if(lpass>stored) localStorage.setItem(key,lpass);
+    const best = parseInt(localStorage.getItem(key)||'0');
+    lpassBestEl.textContent = best>0?'🏆 Best: '+best:'';
+  }
+}
+
+// ═══════════════════════════════════════
+// EVENT HANDLERS
+// ═══════════════════════════════════════
+function onCheck(child, day, id, sec, total) {
+  const cb = document.getElementById(child+'-'+day+'-'+id);
+  const row = document.getElementById(child+'-'+day+'-r-'+id);
+  if(row) row.classList.toggle('done', cb.checked);
+  refreshProg(child, day, sec, total);
+  autosave(child, day);
+}
+
+function ctrAdj(elId, delta, child, day, sec) {
+  const el = document.getElementById(elId);
+  if(!el) return;
+  el.textContent = Math.max(0, parseInt(el.textContent)+delta);
+  refreshFootballProg(child, day);
+  refreshMonthlyBests(child, day);
+  autosave(child, day);
+}
+
+function kuAdj(child, day, delta) {
+  const el = document.getElementById(child+'-'+day+'-ku-val');
+  if(!el) return;
+  const v = Math.max(0, parseInt(el.textContent)+delta);
+  el.textContent = v;
+  document.getElementById(child+'-'+day+'-ku-disp').textContent = v;
+}
+
+function kuSave(child, day) {
+  const val = parseInt(document.getElementById(child+'-'+day+'-ku-val').textContent||'0');
+  const best = getKuBest(child);
+  if(val>best) setKuBest(child,val);
+  const newBest = getKuBest(child);
+  DAYS.forEach(d=>{
+    const el = document.getElementById(child+'-'+d+'-ku-bestval');
+    if(el) el.textContent = newBest;
+  });
+  autosave(child, day);
+}
+
+// Goal grid state change triggers save
+const _origCycle = cycleZone;
+// Wrap cycleZone to also autosave
+window.addEventListener('click', e => {
+  const gz = e.target.closest('.gz');
+  if(!gz) return;
+  // figure out child+day from the grid id
+  const grid = gz.closest('[id$="-lfs"],[id$="-rfs"]');
+  if(!grid) return;
+  const parts = grid.id.split('-'); // child-day-foot
+  if(parts.length>=3){
+    const child=parts[0], day=parts[1];
+    setTimeout(()=>{ refreshFootballProg(child,day); autosave(child,day); },50);
+  }
+}, true);
+
+// ═══════════════════════════════════════
+// TAB SWITCHING
+// ═══════════════════════════════════════
+function switchChild(name, btn) {
+  document.querySelectorAll('.child-view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.child-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById('cv-'+name).classList.add('on');
+  btn.classList.add('active');
+  const sp=document.getElementById('sidebar-pierre-card');
+  const st=document.getElementById('sidebar-thiago-card');
+  if(sp&&st){sp.style.display=name==='pierre'?'':'none';st.style.display=name==='thiago'?'':'none';}
+}
+
+function switchDay(child, day, btn) {
+  document.querySelectorAll('#'+child+'-days .day-view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('#dn-'+child+' .day-btn').forEach(b=>b.classList.remove('active'));
+  document.getElementById(child+'-day-'+day).classList.add('on');
+  btn.classList.add('active');
+}
+
+function resetDay(child, day) {
+  if(!confirm('Reset all tasks for ' + child.charAt(0).toUpperCase()+child.slice(1) + ' today?')) return;
+  saveState(child, day, {});
+  loadDayState(child, day);
+  // clear checkboxes
+  ['bible','tidy1','tidy2','tidy3','fruitveg','learning','phonics','writing','podcast','rpass','rdrib'].forEach(id=>{
+    const el=document.getElementById(child+'-'+day+'-'+id);
+    if(el){el.checked=false; const r=document.getElementById(child+'-'+day+'-r-'+id);if(r)r.classList.remove('done');}
+  });
+  ['ku-val','ldrib','lpass'].forEach(id=>{const el=document.getElementById(child+'-'+day+'-'+id);if(el)el.textContent='0';});
+  const kd=document.getElementById(child+'-'+day+'-ku-disp');if(kd)kd.textContent='0';
+  ['lfs','rfs'].forEach(foot=>{
+    const grid=document.getElementById(child+'-'+day+'-'+foot);
+    if(!grid) return;
+    grid.querySelectorAll('.gz').forEach(g=>{
+      g.dataset.state='';g.className='gz';
+      const zi=parseInt(g.dataset.zone);const isC=CORNER_IDX.includes(zi);
+      const lbl=g.querySelector('.gz-label');const icon=g.querySelectorAll('text')[0];
+      if(lbl){lbl.textContent=isC?'2 pt':SIDE_IDX.includes(parseInt(g.dataset.zone))?'1 pt':'0';lbl.setAttribute('fill','#4A7CA5');lbl.setAttribute('opacity','0.7');}
+      if(icon){icon.textContent=isC?'⭐':'•';icon.setAttribute('fill','#4A7CA5');icon.setAttribute('opacity','0.5');}
+    });
+    updateGoalScore(child+'-'+day+'-'+foot);
+  });
+  refreshAllProgs(child,day);
+  refreshFootballProg(child,day);
+}
+
+// ═══════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════
+renderAllDays();
+</script>
+</body>
+</html>
